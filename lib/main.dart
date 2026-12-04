@@ -8,11 +8,13 @@ import 'data/android_reminders.dart';
 import 'data/app_database.dart';
 import 'data/backup_repository.dart';
 import 'data/intake_repository.dart';
+import 'data/intake_history_repository.dart';
 import 'data/medication_repository.dart';
 import 'data/settings_repository.dart';
 import 'domain/local_date.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'presentation/intake_day_page.dart';
+import 'presentation/calendar_page.dart';
 import 'presentation/labels.dart';
 import 'presentation/medication_page.dart';
 import 'presentation/settings_page.dart';
@@ -33,6 +35,7 @@ void main() {
     MainApp(
       medications: MedicationRepository(database),
       intakes: IntakeRepository(database),
+      history: IntakeHistoryRepository(database),
       settings: SettingsRepository(database),
       backup: BackupRepository(database),
       reminders: android ? AndroidReminders(database) : null,
@@ -52,6 +55,7 @@ class MainApp extends StatelessWidget {
     this.reminders,
     this.settings,
     this.backup,
+    this.history,
     super.key,
   });
 
@@ -61,6 +65,7 @@ class MainApp extends StatelessWidget {
   final AndroidReminders? reminders;
   final SettingsRepository? settings;
   final BackupRepository? backup;
+  final IntakeHistoryRepository? history;
 
   @override
   Widget build(BuildContext context) => StreamBuilder(
@@ -90,6 +95,7 @@ class MainApp extends StatelessWidget {
           reminders: reminders,
           settings: settings,
           backup: backup,
+          history: history,
         ),
       );
     },
@@ -104,6 +110,7 @@ class _HomePage extends StatefulWidget {
     this.reminders,
     this.settings,
     this.backup,
+    this.history,
   });
 
   final MedicationRepository medications;
@@ -112,6 +119,7 @@ class _HomePage extends StatefulWidget {
   final AndroidReminders? reminders;
   final SettingsRepository? settings;
   final BackupRepository? backup;
+  final IntakeHistoryRepository? history;
 
   @override
   State<_HomePage> createState() => _HomePageState();
@@ -199,7 +207,16 @@ class _HomePageState extends State<_HomePage> {
               reminders: widget.reminders,
               onSettings: onSettings,
             )
+          : !archive
+          ? CalendarPage(
+              today: _today,
+              medications: widget.medications,
+              intakes: widget.intakes,
+              reminders: widget.reminders,
+              onSettings: onSettings,
+            )
           : IntakeDayPage(
+              history: widget.history,
               key: ValueKey((_selected, date)),
               date: date,
               today: _today,

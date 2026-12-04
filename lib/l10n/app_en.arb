@@ -246,5 +246,94 @@
         "type": "String"
       }
     }
+  },
+  "calendarSlot": "{date}, {time}",
+  "week": "Week",
+  "zoomOut": "Zoom out of timeline",
+  "zoomIn": "Zoom in on timeline",
+  "previousPeriod": "Previous period",
+  "calendar": "Calendar",
+  "calendarCount": "{confirmed} of {total} confirmed",
+  "once": "Once",
+  "nextPeriod": "Next period",
+  "unplannedDetails": "For medication without a regular plan. Press Taken to confirm this intake.",
+  "recordUnplanned": "Record occasional intake",
+  "intakeDate": "Intake date",
+  "chooseMedication": "Choose medication",
+  "month": "Month",
+  "@calendarSlot": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@calendarCount": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "confirmed": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfHistoryExplanation": "All scheduled intakes and recorded actions in the selected intake-date range, oldest first. Reported intake times, confirmation times and planned times are labelled separately. Unconfirmed timed intakes are red. Unconfirmed does not establish whether medication was taken.",
+  "pdfExportError": "Could not export the history PDF.",
+  "pdfDosage": "Dosage",
+  "pdfConfirmedTime": "{time} (confirmed)",
+  "pdfRecordedAt": "Recorded at",
+  "pdfSelectPeriod": "Select intake dates",
+  "pdfPage": "Page {page} of {total}",
+  "pdfIntakeDateTime": "Intake date / time",
+  "pdfPlannedTime": "{time} (planned)",
+  "pdfStatus": "Status",
+  "pdfReversedConfirmation": "Confirmation later reversed",
+  "exportHistoryPdf": "Export history as PDF",
+  "pdfMedication": "Medication",
+  "pdfReportedTime": "{time} (reported)",
+  "pdfSaved": "The history PDF was exported.",
+  "pdfGeneratedAt": "Exported {time}",
+  "pdfContinuation": "Continued",
+  "@pdfReportedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@pdfConfirmedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@pdfPlannedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@pdfGeneratedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@pdfPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

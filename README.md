@@ -7,12 +7,19 @@ it offline and without an account.
 ## Track an intake
 
 1. Open **Medications** and add a medication with a name and optional dose
-   description. Add a daily or weekday plan for each intake slot. Name slots
-   such as Morning and Evening to tell them apart.
-2. In **Today**, choose **Taken** after an intake you want to confirm. Each
+   description. Saving opens the first plan. Choose **Daily**, **Selected weekdays**,
+   or **Once** for a single date. Add independent plans for additional doses or dates.
+2. **Today** opens a weekly calendar with hourly rows. Scroll across weekdays,
+   pinch or use the zoom buttons to change the timeline scale, and switch to
+   **Month** for a date overview. Tap an empty time field to choose a medication
+   and create a plan with that date and time. Select a day to see its intake cards.
+3. Choose **Taken** after an intake you want to confirm. Each
    slot is independent. Choose **Undo** to reverse a confirmation and keep
    both actions in the log.
-3. Open **Archive** and pick a date to see the plans, historical dose labels,
+4. For medication without a regular plan, use **Record occasional intake**
+   beside the selected date or in a medication's details. Select the medication, date and optional intake
+   time, then explicitly choose **Taken**. This records only that occurrence.
+5. Open **Archive** and pick a date to see the plans, historical dose labels,
    and confirmation times for that day. Choose **Record intake** to add a
    past confirmation. The archive shows when you recorded it and, if you
    supply one, the reported intake time.
@@ -21,6 +28,20 @@ it offline and without an account.
 verify physical ingestion and provides no medical advice, including guidance
 on missed or repeated doses. Consult a qualified healthcare professional about
 medication decisions.
+
+## Export history as a PDF
+
+Open **Archive**, choose **Export history as PDF**, and select an inclusive
+range of intake dates. The default range covers the full history through today.
+The chronological report includes medication names, historical dosage labels,
+confirmation and correction actions, and scheduled intakes with no confirmation.
+Unconfirmed timed intakes are marked **Unconfirmed** in red.
+
+Reported intake times, confirmation times, and planned times are labelled.
+The recording timestamp is shown separately, including for retrospective entries.
+The PDF is generated locally and saved using the system file picker or browser
+download. It contains readable, unencrypted medication data. Use JSON backups
+for restoration.
 
 ## Android reminders
 

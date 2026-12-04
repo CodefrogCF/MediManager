@@ -11,6 +11,7 @@ import 'package:medimanager/domain/intake_event.dart';
 import 'package:medimanager/domain/local_date.dart';
 import 'package:medimanager/domain/medication.dart';
 import 'package:medimanager/main.dart';
+import 'package:medimanager/presentation/intake_card.dart';
 
 void main() {
   testWidgets(
@@ -54,8 +55,7 @@ void main() {
       await tester.enterText(find.byType(TextFormField).first, 'Vitamin D');
       await tester.enterText(find.byType(TextFormField).last, '1 Tablette');
       await _tap(tester, find.text('Speichern'));
-      await _tap(tester, find.text('Vitamin D'));
-      await _tap(tester, find.byTooltip('Plan hinzufügen'));
+      expect(find.text('Plan hinzufügen'), findsWidgets);
       await _tap(tester, find.text('Täglich'));
       await _tap(tester, find.text('Ausgewählte Wochentage').last);
       await _tap(tester, find.widgetWithText(FilterChip, 'Fr'));
@@ -66,7 +66,13 @@ void main() {
       await _tap(tester, find.widgetWithText(NavigationDestination, 'Heute'));
       expect(find.text('Vitamin D'), findsOneWidget);
       expect(find.text('1 Tablette'), findsOneWidget);
-      expect(find.text('18:00'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(IntakeCard),
+          matching: find.text('18:00'),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Nicht bestätigt'), findsOneWidget);
 
       await _tap(tester, find.text('Genommen'));
@@ -238,6 +244,8 @@ void main() {
 }
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
   await tester.tap(finder);
   await tester.pumpAndSettle();
 }

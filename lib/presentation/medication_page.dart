@@ -7,8 +7,9 @@ import '../domain/intake_event.dart';
 import '../domain/local_date.dart';
 import '../domain/medication.dart';
 import 'labels.dart';
+import 'medication_editor.dart';
+import 'plan_flow.dart';
 import 'reminder_settings.dart';
-import 'schedule_editor.dart';
 
 class MedicationPage extends StatefulWidget {
   const MedicationPage({
@@ -119,14 +120,27 @@ class _MedicationPageState extends State<MedicationPage> {
   );
 
   Future<void> _addMedication() async {
-    final draft = await _editMedication(context);
+    final draft = await editMedication(context);
     if (draft == null || !mounted) return;
     await _save(context, () async {
-      await widget.medications.createMedication(
+      final id = await widget.medications.createMedication(
         name: draft.name,
         dosage: draft.dosage,
       );
-      if (mounted) setState(() => _activeOnly = true);
+      if (!mounted) return;
+      setState(() => _activeOnly = true);
+      await Navigator.push<void>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => _MedicationDetail(
+            id: id,
+            medications: widget.medications,
+            intakes: widget.intakes,
+            reminders: widget.reminders,
+            createPlan: true,
+          ),
+        ),
+      );
     });
   }
 }
@@ -139,12 +153,14 @@ class _MedicationDetail extends StatefulWidget {
     required this.medications,
     required this.intakes,
     this.reminders,
+    this.createPlan = false,
   });
 
   final int id;
   final MedicationRepository medications;
   final IntakeRepository intakes;
   final AndroidReminders? reminders;
+  final bool createPlan;
 
   @override
   State<_MedicationDetail> createState() => _MedicationDetailState();
@@ -153,6 +169,16 @@ class _MedicationDetail extends StatefulWidget {
 class _MedicationDetailState extends State<_MedicationDetail> {
   late final _medication = widget.medications.watchMedication(widget.id);
   late final _plans = widget.medications.watchPlans(widget.id);
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.createPlan) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _editSchedule();
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) => StreamBuilder(
@@ -227,6 +253,20 @@ class _MedicationDetailState extends State<_MedicationDetail> {
           ),
         ),
         const Divider(),
+        if (medication.isActive)
+          ListTile(
+            leading: const Icon(Icons.edit_note_outlined),
+            title: Text(context.l10n.recordUnplanned),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => editMedicationSchedule(
+              context,
+              widget.medications,
+              medicationId: medication.id,
+              initialDate: widget.medications.today,
+              oneOff: true,
+              recordIntake: widget.intakes,
+            ),
+          ),
         ListTile(
           title: Text(context.l10n.schedules),
           trailing: medication.isActive
@@ -249,7 +289,7 @@ class _MedicationDetailState extends State<_MedicationDetail> {
             }
             final today = widget.medications.today;
             final current = plans.where(
-              (plan) => plan.schedule.canChange(today),
+              (plan) => plan.schedule.isCurrentOrUpcoming(today),
             );
             if (current.isEmpty) {
               return ListTile(title: Text(context.l10n.noSchedules));
@@ -263,7 +303,11 @@ class _MedicationDetailState extends State<_MedicationDetail> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(Labels.slot(context, schedule)),
-                        Text(Labels.recurrence(context, schedule.recurrence)),
+                        Text(
+                          schedule.isOneOff
+                              ? context.l10n.once
+                              : Labels.recurrence(context, schedule.recurrence),
+                        ),
                       ],
                     ),
                     subtitle: Text(
@@ -284,7 +328,7 @@ class _MedicationDetailState extends State<_MedicationDetail> {
                         ),
                       ].join('\n'),
                     ),
-                    trailing: medication.isActive
+                    trailing: medication.isActive && schedule.canChange(today)
                         ? PopupMenuButton<bool>(
                             onSelected: (edit) => edit
                                 ? _editSchedule(
@@ -329,7 +373,7 @@ class _MedicationDetailState extends State<_MedicationDetail> {
   ) async {
     switch (action) {
       case _MedicationAction.edit:
-        final draft = await _editMedication(context, medication);
+        final draft = await editMedication(context, medication);
         if (draft == null || !mounted) return;
         await _save(
           context,
@@ -382,26 +426,13 @@ class _MedicationDetailState extends State<_MedicationDetail> {
     MedicationSchedule? schedule,
     LocalDate? previousEnd,
   }) async {
-    final draft = await showDialog<ScheduleDraft>(
-      context: context,
-      builder: (_) => ScheduleEditor(
-        today: widget.medications.today,
-        schedule: schedule,
-        previousEnd: previousEnd,
-      ),
+    await editMedicationSchedule(
+      context,
+      widget.medications,
+      medicationId: widget.id,
+      schedule: schedule,
+      previousEnd: previousEnd,
     );
-    if (draft == null || !mounted) return;
-    await _save(context, () async {
-      await widget.medications.saveSchedule(
-        medicationId: widget.id,
-        replacesScheduleId: schedule?.id,
-        recurrence: draft.recurrence,
-        minutesAfterMidnight: draft.minutesAfterMidnight,
-        startsOn: draft.startsOn,
-        endsBefore: draft.endsBefore,
-        label: draft.label,
-      );
-    });
   }
 
   Future<void> _stopSchedule(MedicationSchedule schedule) async {
@@ -473,69 +504,6 @@ class _IntakeHistory extends StatelessWidget {
           },
         );
       },
-    ),
-  );
-}
-
-typedef _MedicationDraft = ({String name, String? dosage});
-
-Future<_MedicationDraft?> _editMedication(
-  BuildContext context, [
-  Medication? medication,
-]) {
-  final key = GlobalKey<FormState>();
-  var name = '';
-  String? dosage;
-  return showDialog<_MedicationDraft>(
-    context: context,
-    builder: (context) => AlertDialog(
-      scrollable: true,
-      title: Text(
-        medication == null
-            ? context.l10n.addMedication
-            : context.l10n.editMedication,
-      ),
-      content: Form(
-        key: key,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextFormField(
-              initialValue: medication?.name,
-              decoration: InputDecoration(labelText: context.l10n.name),
-              autofocus: true,
-              textInputAction: TextInputAction.next,
-              validator: (value) => value == null || value.trim().isEmpty
-                  ? context.l10n.nameRequired
-                  : null,
-              onSaved: (value) => name = value!,
-            ),
-            TextFormField(
-              initialValue: medication?.dosage,
-              decoration: InputDecoration(labelText: context.l10n.dosage),
-              onSaved: (value) => dosage = value,
-            ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(context.l10n.cancel),
-        ),
-        FilledButton(
-          onPressed: () {
-            final form = key.currentState!;
-            if (!form.validate()) return;
-            form.save();
-            Navigator.pop<_MedicationDraft>(context, (
-              name: name,
-              dosage: dosage,
-            ));
-          },
-          child: Text(context.l10n.save),
-        ),
-      ],
     ),
   );
 }

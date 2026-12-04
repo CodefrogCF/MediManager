@@ -144,5 +144,94 @@
   "slotIdentity": "Plan {id}",
   "actionFor": "{action} für {medication}, {slot}",
   "backupSummary": "Sicherung vom {date}. {medications} Medikamente und {events} Einnahmeprotokolle.",
-  "appVersion": "Version {version}"
+  "appVersion": "Version {version}",
+  "calendarSlot": "{date}, {time}",
+  "week": "Woche",
+  "zoomOut": "Zeitleiste verkleinern",
+  "zoomIn": "Zeitleiste vergrößern",
+  "previousPeriod": "Vorheriger Zeitraum",
+  "calendar": "Kalender",
+  "calendarCount": "{confirmed} von {total} bestätigt",
+  "once": "Einmalig",
+  "nextPeriod": "Nächster Zeitraum",
+  "unplannedDetails": "Für Medikamente ohne regelmäßigen Plan. Mit Genommen bestätigst du diese Einnahme.",
+  "recordUnplanned": "Gelegentliche Einnahme erfassen",
+  "intakeDate": "Tag der Einnahme",
+  "chooseMedication": "Medikament auswählen",
+  "month": "Monat",
+  "@calendarSlot": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@calendarCount": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "confirmed": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfHistoryExplanation": "Alle geplanten Einnahmen und erfassten Aktionen im gewählten Einnahmezeitraum, beginnend mit dem ältesten Tag. Angegebene, bestätigte und geplante Uhrzeiten sind gekennzeichnet. Unbestätigte Einnahmen mit Uhrzeit sind rot. Nicht bestätigt bedeutet nicht, dass das Medikament nicht genommen wurde.",
+  "pdfExportError": "Der PDF-Export ist fehlgeschlagen.",
+  "pdfDosage": "Dosierung",
+  "pdfConfirmedTime": "{time} (bestätigt)",
+  "pdfRecordedAt": "Erfasst am",
+  "pdfSelectPeriod": "Einnahmezeitraum auswählen",
+  "pdfPage": "Seite {page} von {total}",
+  "pdfIntakeDateTime": "Einnahmedatum / Uhrzeit",
+  "pdfPlannedTime": "{time} (geplant)",
+  "pdfStatus": "Status",
+  "pdfReversedConfirmation": "Bestätigung später zurückgenommen",
+  "exportHistoryPdf": "Verlauf als PDF exportieren",
+  "pdfMedication": "Medikament",
+  "pdfReportedTime": "{time} (angegeben)",
+  "pdfSaved": "Der Einnahmeverlauf wurde als PDF exportiert.",
+  "pdfGeneratedAt": "Exportiert am {time}",
+  "pdfContinuation": "Fortsetzung",
+  "@pdfReportedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@pdfConfirmedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@pdfPlannedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@pdfGeneratedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@pdfPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

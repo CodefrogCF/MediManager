@@ -4,6 +4,9 @@ import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'calendar_test_helpers.dart';
+
 import 'package:medimanager/data/app_database.dart';
 import 'package:medimanager/data/backup_repository.dart';
 import 'package:medimanager/data/intake_repository.dart';
@@ -169,6 +172,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       final taken = find.widgetWithText(FilledButton, 'Genommen');
+      await scrollCalendarPage(tester);
       await tester.ensureVisible(taken);
       await tester.pumpAndSettle();
       await tester.tap(taken);

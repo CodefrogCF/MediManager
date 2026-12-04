@@ -967,6 +967,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {version}'**
   String appVersion(String version);
+
+  /// No description provided for @calendarSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {time}'**
+  String calendarSlot(String time, String date);
+
+  /// No description provided for @week.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get week;
+
+  /// No description provided for @zoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out of timeline'**
+  String get zoomOut;
+
+  /// No description provided for @zoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in on timeline'**
+  String get zoomIn;
+
+  /// No description provided for @previousPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous period'**
+  String get previousPeriod;
+
+  /// No description provided for @calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendar;
+
+  /// No description provided for @calendarCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{confirmed} of {total} confirmed'**
+  String calendarCount(int total, int confirmed);
+
+  /// No description provided for @once.
+  ///
+  /// In en, this message translates to:
+  /// **'Once'**
+  String get once;
+
+  /// No description provided for @nextPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Next period'**
+  String get nextPeriod;
+
+  /// No description provided for @unplannedDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'For medication without a regular plan. Press Taken to confirm this intake.'**
+  String get unplannedDetails;
+
+  /// No description provided for @recordUnplanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Record occasional intake'**
+  String get recordUnplanned;
+
+  /// No description provided for @intakeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Intake date'**
+  String get intakeDate;
+
+  /// No description provided for @chooseMedication.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose medication'**
+  String get chooseMedication;
+
+  /// No description provided for @month.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get month;
+
+  /// No description provided for @pdfHistoryExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'All scheduled intakes and recorded actions in the selected intake-date range, oldest first. Reported intake times, confirmation times and planned times are labelled separately. Unconfirmed timed intakes are red. Unconfirmed does not establish whether medication was taken.'**
+  String get pdfHistoryExplanation;
+
+  /// No description provided for @pdfExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export the history PDF.'**
+  String get pdfExportError;
+
+  /// No description provided for @pdfDosage.
+  ///
+  /// In en, this message translates to:
+  /// **'Dosage'**
+  String get pdfDosage;
+
+  /// No description provided for @pdfConfirmedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} (confirmed)'**
+  String pdfConfirmedTime(String time);
+
+  /// No description provided for @pdfRecordedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded at'**
+  String get pdfRecordedAt;
+
+  /// No description provided for @pdfSelectPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Select intake dates'**
+  String get pdfSelectPeriod;
+
+  /// No description provided for @pdfPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String pdfPage(int page, int total);
+
+  /// No description provided for @pdfIntakeDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Intake date / time'**
+  String get pdfIntakeDateTime;
+
+  /// No description provided for @pdfPlannedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} (planned)'**
+  String pdfPlannedTime(String time);
+
+  /// No description provided for @pdfStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get pdfStatus;
+
+  /// No description provided for @pdfReversedConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation later reversed'**
+  String get pdfReversedConfirmation;
+
+  /// No description provided for @exportHistoryPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export history as PDF'**
+  String get exportHistoryPdf;
+
+  /// No description provided for @pdfMedication.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication'**
+  String get pdfMedication;
+
+  /// No description provided for @pdfReportedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} (reported)'**
+  String pdfReportedTime(String time);
+
+  /// No description provided for @pdfSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The history PDF was exported.'**
+  String get pdfSaved;
+
+  /// No description provided for @pdfGeneratedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {time}'**
+  String pdfGeneratedAt(String time);
+
+  /// No description provided for @pdfContinuation.
+  ///
+  /// In en, this message translates to:
+  /// **'Continued'**
+  String get pdfContinuation;
 }
 
 class _AppLocalizationsDelegate

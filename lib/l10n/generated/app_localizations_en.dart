@@ -490,4 +490,113 @@ class AppLocalizationsEn extends AppLocalizations {
   String appVersion(String version) {
     return 'Version $version';
   }
+
+  @override
+  String calendarSlot(String time, String date) {
+    return '$date, $time';
+  }
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get zoomOut => 'Zoom out of timeline';
+
+  @override
+  String get zoomIn => 'Zoom in on timeline';
+
+  @override
+  String get previousPeriod => 'Previous period';
+
+  @override
+  String get calendar => 'Calendar';
+
+  @override
+  String calendarCount(int total, int confirmed) {
+    return '$confirmed of $total confirmed';
+  }
+
+  @override
+  String get once => 'Once';
+
+  @override
+  String get nextPeriod => 'Next period';
+
+  @override
+  String get unplannedDetails =>
+      'For medication without a regular plan. Press Taken to confirm this intake.';
+
+  @override
+  String get recordUnplanned => 'Record occasional intake';
+
+  @override
+  String get intakeDate => 'Intake date';
+
+  @override
+  String get chooseMedication => 'Choose medication';
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get pdfHistoryExplanation =>
+      'All scheduled intakes and recorded actions in the selected intake-date range, oldest first. Reported intake times, confirmation times and planned times are labelled separately. Unconfirmed timed intakes are red. Unconfirmed does not establish whether medication was taken.';
+
+  @override
+  String get pdfExportError => 'Could not export the history PDF.';
+
+  @override
+  String get pdfDosage => 'Dosage';
+
+  @override
+  String pdfConfirmedTime(String time) {
+    return '$time (confirmed)';
+  }
+
+  @override
+  String get pdfRecordedAt => 'Recorded at';
+
+  @override
+  String get pdfSelectPeriod => 'Select intake dates';
+
+  @override
+  String pdfPage(int page, int total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String get pdfIntakeDateTime => 'Intake date / time';
+
+  @override
+  String pdfPlannedTime(String time) {
+    return '$time (planned)';
+  }
+
+  @override
+  String get pdfStatus => 'Status';
+
+  @override
+  String get pdfReversedConfirmation => 'Confirmation later reversed';
+
+  @override
+  String get exportHistoryPdf => 'Export history as PDF';
+
+  @override
+  String get pdfMedication => 'Medication';
+
+  @override
+  String pdfReportedTime(String time) {
+    return '$time (reported)';
+  }
+
+  @override
+  String get pdfSaved => 'The history PDF was exported.';
+
+  @override
+  String pdfGeneratedAt(String time) {
+    return 'Exported $time';
+  }
+
+  @override
+  String get pdfContinuation => 'Continued';
 }

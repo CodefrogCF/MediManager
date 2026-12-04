@@ -73,6 +73,8 @@ final class MedicationSchedule {
   final int? planId;
   int get logicalId => planId ?? id;
 
+  bool get isOneOff => recurrence.isDaily && endsBefore == startsOn.plusDays(1);
+
   bool occursOn(LocalDate date) {
     final end = endsBefore;
     return !date.isBefore(startsOn) &&

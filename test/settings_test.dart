@@ -2,6 +2,9 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'calendar_test_helpers.dart';
+
 import 'package:medimanager/data/app_database.dart';
 import 'package:medimanager/data/backup_repository.dart';
 import 'package:medimanager/data/intake_repository.dart';
@@ -162,6 +165,11 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
+      await scrollCalendarPage(tester);
+      await tester.ensureVisible(
+        find.widgetWithText(FilledButton, 'Taken').first,
+      );
+      await tester.pumpAndSettle();
       final morning = find.bySemanticsLabel('Taken for Vitamin D, Morning');
       expect(morning, findsOneWidget);
       expect(

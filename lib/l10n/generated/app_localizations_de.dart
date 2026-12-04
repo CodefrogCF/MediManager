@@ -494,4 +494,113 @@ class AppLocalizationsDe extends AppLocalizations {
   String appVersion(String version) {
     return 'Version $version';
   }
+
+  @override
+  String calendarSlot(String time, String date) {
+    return '$date, $time';
+  }
+
+  @override
+  String get week => 'Woche';
+
+  @override
+  String get zoomOut => 'Zeitleiste verkleinern';
+
+  @override
+  String get zoomIn => 'Zeitleiste vergrößern';
+
+  @override
+  String get previousPeriod => 'Vorheriger Zeitraum';
+
+  @override
+  String get calendar => 'Kalender';
+
+  @override
+  String calendarCount(int total, int confirmed) {
+    return '$confirmed von $total bestätigt';
+  }
+
+  @override
+  String get once => 'Einmalig';
+
+  @override
+  String get nextPeriod => 'Nächster Zeitraum';
+
+  @override
+  String get unplannedDetails =>
+      'Für Medikamente ohne regelmäßigen Plan. Mit Genommen bestätigst du diese Einnahme.';
+
+  @override
+  String get recordUnplanned => 'Gelegentliche Einnahme erfassen';
+
+  @override
+  String get intakeDate => 'Tag der Einnahme';
+
+  @override
+  String get chooseMedication => 'Medikament auswählen';
+
+  @override
+  String get month => 'Monat';
+
+  @override
+  String get pdfHistoryExplanation =>
+      'Alle geplanten Einnahmen und erfassten Aktionen im gewählten Einnahmezeitraum, beginnend mit dem ältesten Tag. Angegebene, bestätigte und geplante Uhrzeiten sind gekennzeichnet. Unbestätigte Einnahmen mit Uhrzeit sind rot. Nicht bestätigt bedeutet nicht, dass das Medikament nicht genommen wurde.';
+
+  @override
+  String get pdfExportError => 'Der PDF-Export ist fehlgeschlagen.';
+
+  @override
+  String get pdfDosage => 'Dosierung';
+
+  @override
+  String pdfConfirmedTime(String time) {
+    return '$time (bestätigt)';
+  }
+
+  @override
+  String get pdfRecordedAt => 'Erfasst am';
+
+  @override
+  String get pdfSelectPeriod => 'Einnahmezeitraum auswählen';
+
+  @override
+  String pdfPage(int page, int total) {
+    return 'Seite $page von $total';
+  }
+
+  @override
+  String get pdfIntakeDateTime => 'Einnahmedatum / Uhrzeit';
+
+  @override
+  String pdfPlannedTime(String time) {
+    return '$time (geplant)';
+  }
+
+  @override
+  String get pdfStatus => 'Status';
+
+  @override
+  String get pdfReversedConfirmation => 'Bestätigung später zurückgenommen';
+
+  @override
+  String get exportHistoryPdf => 'Verlauf als PDF exportieren';
+
+  @override
+  String get pdfMedication => 'Medikament';
+
+  @override
+  String pdfReportedTime(String time) {
+    return '$time (angegeben)';
+  }
+
+  @override
+  String get pdfSaved => 'Der Einnahmeverlauf wurde als PDF exportiert.';
+
+  @override
+  String pdfGeneratedAt(String time) {
+    return 'Exportiert am $time';
+  }
+
+  @override
+  String get pdfContinuation => 'Fortsetzung';
 }

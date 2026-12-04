@@ -38,6 +38,8 @@ final class MedicationRepository {
   Stream<Medication?> watchMedication(int id) =>
       _medication(id).watchSingleOrNull();
 
+  Future<Medication> getMedication(int id) => _medication(id).getSingle();
+
   Future<int> createMedication({required String name, String? dosage}) {
     final trimmedName = _requiredName(name);
     final trimmedDosage = _optionalText(dosage);
@@ -178,32 +180,60 @@ final class MedicationRepository {
         return plans.values.toList();
       });
 
-  Stream<List<DailyIntake>> watchDailyIntakes(LocalDate date) {
+  Stream<List<DailyIntake>> watchDailyIntakes(LocalDate date) =>
+      watchIntakes(date, date.plusDays(1));
+
+  /// One reactive range query powers the week, month and daily archive.
+  Stream<List<DailyIntake>> watchIntakes(LocalDate first, LocalDate end) {
+    final (:query, :day) = _intakesQuery(first, end);
+    return query.watch().map((rows) => _readIntakes(rows, day));
+  }
+
+  Future<List<DailyIntake>> getIntakes(LocalDate first, LocalDate end) async {
+    final (:query, :day) = _intakesQuery(first, end);
+    return _readIntakes(await query.get(), day);
+  }
+
+  ({JoinedSelectStatement<HasResultSet, dynamic> query, Expression<int> day})
+  _intakesQuery(LocalDate first, LocalDate end) {
+    if (!first.isBefore(end) || end.epochDay - first.epochDay > 42) {
+      throw ArgumentError('Select a range of one to 42 calendar days');
+    }
     final schedules = _db.medicationSchedules;
     final medications = _db.medications;
     final details = _db.medicationDetails;
     final events = _db.intakeEvents;
     final reminders = _db.slotReminders;
-    final day = date.epochDay;
+    final firstDay = Variable<int>(first.epochDay);
+    final days = _db.selectOnly(
+      Subquery(_db.selectExpressions([firstDay]), 'first_day'),
+    )..addColumns([firstDay]);
+    for (
+      var date = first.plusDays(1);
+      date.isBefore(end);
+      date = date.plusDays(1)
+    ) {
+      days.unionAll(_db.selectExpressions([Variable<int>(date.epochDay)]));
+    }
+    final calendar = Subquery(days, 'calendar_days');
+    final day = calendar.ref(firstDay);
     final earlierEvents = _db.alias(events, 'earlier_events');
     final latestEventId = _db.selectOnly(earlierEvents)
       ..addColumns([earlierEvents.id])
       ..where(
         earlierEvents.scheduleId.equalsExp(schedules.id) &
-            earlierEvents.scheduledDate.equals(day),
+            earlierEvents.scheduledDate.equalsExp(day),
       )
       ..orderBy([OrderingTerm.desc(earlierEvents.id)])
       ..limit(1);
     final query =
         _db.select(schedules).join([
+            innerJoin(calendar, const Constant(true), useColumns: false),
             innerJoin(
               medications,
               medications.id.equalsExp(schedules.medicationId),
             ),
-            innerJoin(
-              details,
-              _db.detailsOn(schedules.medicationId, Variable(day)),
-            ),
+            innerJoin(details, _db.detailsOn(schedules.medicationId, day)),
             leftOuterJoin(
               events,
               events.id.equalsExp(subqueryExpression(latestEventId)),
@@ -214,33 +244,40 @@ final class MedicationRepository {
             ),
           ])
           ..where(
-            schedules.startsOn.isSmallerOrEqualValue(day) &
+            schedules.startsOn.isSmallerOrEqual(day) &
                 (schedules.endsBefore.isNull() |
-                    schedules.endsBefore.isBiggerThanValue(day)),
+                    schedules.endsBefore.isBiggerThan(day)),
           )
           ..orderBy([
+            OrderingTerm.asc(day),
             OrderingTerm.asc(
               schedules.minutesAfterMidnight,
               nulls: NullsOrder.last,
             ),
             OrderingTerm.asc(details.name),
             OrderingTerm.asc(schedules.id),
-          ]);
-    return query.watch().map(
-      (rows) => [
-        for (final row in rows)
-          if (row.readTable(schedules) case final plan when plan.occursOn(date))
-            (
-              medication: row.readTable(medications),
-              schedule: plan,
-              intake: (scheduleId: plan.id, scheduledDate: date),
-              details: row.readTable(details),
-              latestEvent: row.readTableOrNull(events),
-              reminder: row.readTableOrNull(reminders),
-            ),
-      ],
-    );
+          ])
+          ..addColumns([day]);
+    return (query: query, day: day);
   }
+
+  List<DailyIntake> _readIntakes(List<TypedResult> rows, Expression<int> day) =>
+      [
+        for (final row in rows)
+          if (row.readTable(_db.medicationSchedules) case final plan
+              when plan.occursOn(LocalDate.fromEpochDay(row.read(day)!)))
+            (
+              medication: row.readTable(_db.medications),
+              schedule: plan,
+              intake: (
+                scheduleId: plan.id,
+                scheduledDate: LocalDate.fromEpochDay(row.read(day)!),
+              ),
+              details: row.readTable(_db.medicationDetails),
+              latestEvent: row.readTableOrNull(_db.intakeEvents),
+              reminder: row.readTableOrNull(_db.slotReminders),
+            ),
+      ];
 
   Future<int> saveSchedule({
     required int medicationId,

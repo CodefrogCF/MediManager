@@ -59,7 +59,7 @@ void main() {
 
     await tap(find.text('Medikamente'));
     await tap(find.text('Vitamin D'));
-    expect(find.text('Endet heute'), findsNothing);
+    expect(find.text('Endet heute'), findsOneWidget);
     final title = 'Plan $morning';
     final plan = find.widgetWithText(ListTile, title);
     final planMenu = find.descendant(
@@ -139,7 +139,8 @@ void main() {
       await tester.tap(find.text('Speichern'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Freitagspräparat'));
+      expect(find.text('Plan hinzufügen'), findsWidgets);
+      await tester.tap(find.text('Abbrechen'));
       await tester.pumpAndSettle();
       await _openMedicationMenu(tester);
       await tester.tap(find.text('Medikament bearbeiten'));
@@ -172,6 +173,8 @@ void main() {
       expect(find.text('Sonntagspräparat'), findsNothing);
       expect(find.text('Einnahme bestätigt'), findsNothing);
 
+      await tester.ensureVisible(find.text('Genommen'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Genommen'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Rückgängig'));
